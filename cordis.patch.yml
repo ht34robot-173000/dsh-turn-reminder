@@ -1,0 +1,10 @@
+# dsh-turn-reminder bundle patch
+#
+# 会话里提问达到阈值后弹窗提醒开新会话（上下文太长容易撞上游 429）。
+# 安装：dsh plugin --profile desktop add <本目录路径>
+- insert:
+    - id: turn-reminder
+      name: 'dsh-turn-reminder'
+      config:
+        enabled: true      # 总开关（弹窗里的「不再提醒」会写进 ~/.dsh/turn-reminder.json 覆盖这里）
+        threshold: 20      # 提问多少次后提醒
